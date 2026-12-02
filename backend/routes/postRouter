@@ -1,0 +1,104 @@
+import express, { Router } from "express";
+import mongoose from "mongoose";
+import Post from "../models/post.js";
+import { logError } from "../utils/logger.js"; // ✅ logger
+
+const tagsSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, unique: true },
+   slug: { type: String, required: true, unique: true }
+  },
+  { timestamps: true }
+);
+
+const Tags = mongoose.model("Tags", tagsSchema);
+const tagRouter = Router();
+
+// POST new tag
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
+
+tagRouter.post("/", async (req, res) => {
+  try {
+    const name = req.body.name.trim();
+
+    const slug = slugify(name); // 👈 important
+
+    const existingTag = await Tags.findOne({ slug });
+    if (existingTag) {
+      return res.status(400).json({ error: "Tag already exists" });
+    }
+
+    const newTag = new Tags({
+      name,
+      slug
+    });
+
+    const savedTag = await newTag.save();
+
+    res.status(201).json(savedTag);
+  } catch (err) {
+    logError(err);
+    res.status(500).json({ error: "Failed to add tag" });
+  }
+});
+
+
+// GET all tags
+tagRouter.get("/", async (req, res) => {
+  try {
+    const allTags = await Tags.find().sort({ createdAt: -1 });
+    res.json(allTags);
+  } catch (err) {
+    logError(err); // ✅ 
+    res.status(500).json({ error: "Failed to fetch tags" });
+  }
+});
+
+// DELETE tag
+tagRouter.delete("/:id", async (req, res) => {
+  try {
+    const tag = await Tags.findById(req.params.id);
+
+    if (!tag) {
+      return res.status(404).json({ error: "Tag not found" });
+    }
+
+    await Tags.findByIdAndDelete(req.params.id);
+
+    // ✅ posts se bhi tag remove karo
+    await Post.updateMany(
+      {},
+      { $pull: { tags: tag.name } }
+    );
+
+    res.json({ message: "Tag deleted successfully" });
+  } catch (err) {
+    logError(err);
+    res.status(500).json({ error: "Failed to delete tag" });
+  }
+});
+
+
+
+
+// GET posts by tag
+tagRouter.get("/posts/tag/:slug", async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    const posts = await Post.find({
+      tags: slug   // 👈 direct slug match
+    });
+
+    res.json(posts);
+  } catch (err) {
+    logError(err);
+    res.status(500).json({ message: "Server Error" });
+  }
+});
+export default tagRouter;
