@@ -4,21 +4,17 @@ import Post from "../models/post.js";
 import multer from "multer";
 import fs from "fs";
 import cloudinary from "../cloudinary.js";
-import sanitizeHtml from "sanitize-html";
 import Token from "../models/token.js";
 import { sendNotification } from "../utils/sendNotification.js";
-import webpush from "web-push";
 import Subscriber from "../models/subscriber.js";
 import { logError } from "../utils/logger.js";
 import { google } from 'googleapis';
 
 
 
-// Google Indexing ko notify karne ka alag helper function (isay route se bahar bhi rakh sakte hain)
 async function sendToGoogleIndexing(postUrl) {
   try {
     const clientEmail = process.env.GOOGLE_CLIENT_EMAIL;
-    // Private key ke \n handle karne ke liye
     const privateKey = process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, '\n');
 
     const jwtClient = new google.auth.JWT(
@@ -45,24 +41,11 @@ async function sendToGoogleIndexing(postUrl) {
   }
 }
 
-// Storage setup
-// const storage = multer.diskStorage(  
-//   {
-//   destination: (req, file, cb) => {
-//     if (!fs.existsSync("uploads/")) fs.mkdirSync("uploads/");
-//     cb(null, "uploads/");
-//   },
-//   filename: (req, file, cb) => {
-//     cb(null, Date.now() + "-" + file.originalname);
-//   }
-// }   
-// );
 const storage = multer.memoryStorage();
 
 const upload = multer({ storage });
 const router = Router();
 
-// ================= CREATE POST =================
 // ================= CREATE POST =================
 router.post("/", upload.single("image"), async (req, res) => {
   try {
@@ -75,23 +58,20 @@ router.post("/", upload.single("image"), async (req, res) => {
     let imageUrl = "";
 
     if (req.file) {
-      // ✅ Buffer se direct Cloudinary pe upload karne ka logic
       const result = await new Promise((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream(
-          { folder: "posts" }, // Cloudinary folder name
+          { folder: "posts" },
           (error, res) => {
             if (error) reject(error);
             else resolve(res);
           }
         );
-        // File buffer ko stream ke zariye bhejna
         stream.end(req.file.buffer);
       });
 
       imageUrl = result.secure_url;
     }
 
-    // ✅ CLEAN TAGS LOGIC
     let tags = [];
     if (req.body.tags) {
       try {
@@ -121,10 +101,8 @@ router.post("/", upload.single("image"), async (req, res) => {
 
     const savedPost = await newPost.save();
 
-    // Post ka mukammal link banayein (Yeh neeche har jagah kaam aayega)
     const postLink = `https://contentnest.blog/posts/${savedPost.slug}`;
 
-    // ================= EMAIL (BREVO) =================
     try {
       const subscribers = await Subscriber.find();
       const subscriberEmails = subscribers.map(sub => ({ email: sub.email }));
@@ -167,11 +145,8 @@ router.post("/", upload.single("image"), async (req, res) => {
       logError(err);
     }
 
-    // ================= 🔥 GOOGLE INDEXING API (NEW) =================
-    // Yeh background mein chalega aur response block nahi karega
     sendToGoogleIndexing(postLink);
 
-    // ================= PUSH NOTIFICATION =================
     try {
       const allTokens = await Token.find({});
       const tokens = allTokens.map(item => item.token);
@@ -180,7 +155,6 @@ router.post("/", upload.single("image"), async (req, res) => {
       console.error("Push Notification Error:", pushErr.message);
     }
 
-    // Frontend ko response bhej dein
     res.status(201).json(savedPost);
 
   } catch (err) {
@@ -197,12 +171,10 @@ router.post("/", upload.single("image"), async (req, res) => {
 
 
 // ================= UPDATE POST =================
-// ================= UPDATE POST =================
 router.put("/:id", upload.single("image"), async (req, res) => {
   try {
     const cleanDetails = req.body.details;
 
-// ✅ CLEAN TAGS LOGIC
 let tags = [];
 if (req.body.tags) {
   try {
@@ -214,7 +186,6 @@ if (req.body.tags) {
   }
 }
 tags = tags.map(t => t.toLowerCase().trim().replace(/\s+/g, "-").replace(/[^\w-]+/g, ""));
-// Check karein ke tags hamesha array hi rahein
 if (!Array.isArray(tags)) tags = [tags];
 
     const data = {
@@ -230,13 +201,7 @@ if (!Array.isArray(tags)) tags = [tags];
       isFeatured: req.body.isFeatured === "true" || req.body.isFeatured === true,
     };
 
-    // if (req.file) {
-    //   const result = await cloudinary.uploader.upload(req.file.path);
-    //   data.image = result.secure_url;
-    // }
-
     if (req.file) {
-      // ✅ Edit/Update ke liye bhi memory buffer use karein
       const result = await new Promise((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream(
           { folder: "posts" }, 
@@ -249,7 +214,6 @@ if (!Array.isArray(tags)) tags = [tags];
       });
 
       data.image = result.secure_url;
-      // Yahan bhi fs.unlinkSync ki zaroorat nahi
     }
 
     const updatedPost = await Post.findByIdAndUpdate(req.params.id, data, { new: true });
@@ -277,8 +241,8 @@ router.get("/dashboard-list", async (req, res) => {
 router.get("/", async (req, res) => {
   try {
     const posts = await Post.find({ status: "published" })
-                            .select("title slug description image category isBreaking isFeatured createdAt status") // ⚡ details content drop kiya
-                            .sort({ createdAt: -1 }) // ⚡ latest posts pehle
+                            .select("title slug description image category isBreaking isFeatured createdAt status")
+                            .sort({ createdAt: -1 })
                             
 
     res.json(posts);
@@ -289,8 +253,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-
-// ================= REST OF ROUTES (UNCHANGED LOGIC) =================
 
 router.put("/:id/restore", async (req, res) => {
   try {
@@ -374,17 +336,6 @@ router.post("/:slug/view", async (req, res) => {
   }
 });
 
-// router.get("/tag/:slug", async (req, res) => {
-//   try {
-//     const posts = await Post.find({
-//       tags: { $regex: req.params.slug, $options: "i" },
-//     });
-//     res.json(posts);
-//   } catch (err) {
-//     logError(err);
-//   }
-// });
-
 router.get("/tag/:slug", async (req, res) => {
   try {
     const posts = await Post.find({
@@ -403,7 +354,6 @@ router.get("/tag/:slug", async (req, res) => {
 
 
 // Update status (draft/published/pending)
-// ----------------------
 router.put("/:id/status", async (req, res) => {
   try {
     const { status } = req.body;
@@ -414,18 +364,6 @@ router.put("/:id/status", async (req, res) => {
   }
 });
 
-
-
-// router.put("/:id/status", async (req, res) => {
-//   try {
-//     const post = await Post.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true });
-//     res.json(post);
-//   } catch (err) {
-//     logError(err);
-//   }
-// });
-
-// YAHAN PASTE KAREIN:
 
 
 export default router;

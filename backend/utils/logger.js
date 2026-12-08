@@ -1,19 +1,20 @@
 import fs from "fs";
 import path from "path";
 
-// logs folder ensure (optional safe check)
-const logFilePath = path.join("logs", "error.log");
+const LOG_DIR = path.resolve("logs");
+const LOG_FILE_PATH = path.join(LOG_DIR, "error.log");
 
 export const logError = (err) => {
   try {
-    const message = `
-${new Date().toISOString()}
-Error: ${err.message}
------------------------------------
-`;
+    fs.mkdirSync(LOG_DIR, { recursive: true });
 
-    fs.appendFileSync(logFilePath, message);
+    const errorDetail =
+      err instanceof Error ? err.stack || err.message : String(err);
+
+    const message = `\n${new Date().toISOString()}\nError: ${errorDetail}\n-----------------------------------\n`;
+
+    fs.appendFileSync(LOG_FILE_PATH, message, "utf8");
   } catch {
-    // silent fail (avoid crash)
+    // Logging failure should never crash the application
   }
 };

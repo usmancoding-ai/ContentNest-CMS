@@ -1,9 +1,6 @@
-
-
-
-import { logError } from "../utils/logger.js";
 import express from "express";
 import Subscriber from "../models/subscriber.js";
+import { logError } from "../utils/logger.js";
 
 const router = express.Router();
 
@@ -11,20 +8,24 @@ router.post("/", async (req, res) => {
   try {
     const { email } = req.body;
 
-    const exists = await Subscriber.findOne({ email });
-
-    if (exists) {
+    if (!email) {
       return res.status(400).json({
         success: false,
-        message: "Already subscribed"
+        message: "Email is required",
       });
     }
 
-    // SAVE IN DB
+    const exists = await Subscriber.findOne({ email });
+    if (exists) {
+      return res.status(400).json({
+        success: false,
+        message: "Already subscribed",
+      });
+    }
+
     await Subscriber.create({ email });
 
-    // SAVE IN BREVO
-    await fetch("https://api.brevo.com/v3/contacts", {
+    const brevoRes = await fetch("https://api.brevo.com/v3/contacts", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -37,17 +38,20 @@ router.post("/", async (req, res) => {
       }),
     });
 
-    res.json({
+    if (!brevoRes.ok) {
+      const brevoErr = await brevoRes.text();
+      throw new Error(`Brevo API error (${brevoRes.status}): ${brevoErr}`);
+    }
+
+    return res.json({
       success: true,
-      message: "Subscribed Successfully"
+      message: "Subscribed Successfully",
     });
-
   } catch (error) {
-    logError(err);
-
-    res.status(500).json({
+    logError(error);
+    return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 });

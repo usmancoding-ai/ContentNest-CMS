@@ -4,7 +4,6 @@ import mongoose from "mongoose";
 import Post from "../models/post.js";
 import { logError } from "../utils/logger.js";
 
-// 1. Schema: Simple rakhein
 const tagsSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, unique: true },
@@ -19,12 +18,11 @@ const tagRouter = Router();
 // ================= ADD TAG =================
 tagRouter.post("/", async (req, res) => {
   try {
-    const name = req.body.name?.trim(); // lowercase hata diya taake display name sahi rahe
+    const name = req.body.name?.trim(); // Preserve the display name's capitalization.
     if (!name) return res.status(400).json({ error: "Tag name required" });
 
     const slug = name.toLowerCase().replace(/\s+/g, "-");  
 
-    // Check agar tag pehle se hai
     const existingTag = await Tags.findOne({ slug });  
     if (existingTag) return res.status(400).json({ error: "Tag already exists" });  
 
@@ -39,7 +37,7 @@ tagRouter.post("/", async (req, res) => {
 // ================= GET ALL TAGS =================
 tagRouter.get("/", async (req, res) => {
   try {
-    const tags = await Tags.find().sort({ name: 1 }); // Alphabetical order behtar rehta hai
+    const tags = await Tags.find().sort({ name: 1 });
     res.json(tags);
   } catch (err) {
     logError(err);
@@ -56,11 +54,9 @@ tagRouter.delete("/:id", async (req, res) => {
     const tagSlug = tag.slug;
     await Tags.findByIdAndDelete(req.params.id);  
 
-    // Sabse bari ghalti yahan thi: 
-    // Hum Post ke array se sirf wo slug nikalenge jo delete hua hai
     await Post.updateMany(  
       {},  
-      { $pull: { tags: tagSlug } } // Agar tags array of strings hai toh aise likhein
+      { $pull: { tags: tagSlug } }
     );  
 
     res.json({ message: "Tag deleted successfully" });
@@ -70,14 +66,13 @@ tagRouter.delete("/:id", async (req, res) => {
   }
 });
 
-// ================= GET POSTS BY TAG (CORRECT SYNTAX) =================
-// ================= GET POSTS BY TAG (CORRECT SYNTAX) =================
+// GET posts by tag
 tagRouter.get("/posts/tag/:slug", async (req, res) => {
   try {
     const posts = await Post.find({
-      tags: req.params.slug,   //  Yahan comma (,) zaroori tha
+      tags: req.params.slug,
       status: "published"
-    }) //  Yahan se semicolon (;) hata kar direct chaining karni hai:
+    })
     .select("title slug description image createdAt category status") 
     .sort({ createdAt: -1 }); 
 

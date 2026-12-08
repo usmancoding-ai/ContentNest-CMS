@@ -8,8 +8,8 @@ const myschema = new mongoose.Schema({
   category: { type: String},
   image: { type: String },
  tags: { type: [String], lowercase: true },
- metaTitle: { type: String },          // <-- add here
-  metaDescription: { type: String },    // <-- add here
+ metaTitle: { type: String },
+  metaDescription: { type: String },
   metaKeywords: {type: String},
   isBreaking: { type: Boolean, default: false },
 isFeatured: { type: Boolean, default: false },
@@ -24,7 +24,6 @@ views: { type: Number, default: 0 },
 
 }, { timestamps: true });
 
-// --- STEP 1: INDEXES HERE ---
 myschema.index({ category: 1 });
 myschema.index({ status: 1, createdAt: -1 });
 

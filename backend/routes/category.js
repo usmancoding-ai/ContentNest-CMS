@@ -2,7 +2,7 @@ import express, { Router } from 'express';
 import mongoose from 'mongoose';
 import Post from '../models/post.js';
 import slugify from "slugify";
-import { logError } from "../utils/logger.js"; // ✅ logger import
+import { logError } from "../utils/logger.js";
 
 const categorySchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -30,7 +30,7 @@ catRouter.get("/", async (req, res) => {
     const categories = await Category.find();
     res.json(categories);
   } catch (err) {
-    logError(err); // ✅ 
+    logError(err);
     res.status(500).json({ error: "Failed to fetch categories" });
   }
 });
@@ -52,35 +52,11 @@ catRouter.delete("/:id", async (req, res) => {
     res.json({ message: "Category deleted and posts reassigned to default" });
 
   } catch (err) {
-    logError(err); // ✅ 
+    logError(err);
     res.status(500).json({ error: "Failed to delete category" });
   }
 });
 
-// GET posts by category slug
-// catRouter.get("/:slug", async (req, res) => {
-//   try {
-//     const { slug } = req.params;
-
-//     const category = await Category.findOne({ slug });
-//     if (!category)
-//       return res.status(404).json({ error: "Category not found" });
-
-//     const posts = await Post.find({
-//       category: category.name,
-//       status: "published"
-//     });
-
-//     res.json(posts);
-
-//   } catch (err) {
-//     logError(err); // ✅ 
-//     res.status(500).json({ error: "Failed to fetch posts for this category" });
-//   }
-// });
-
-
-// GET posts by category slug (OPTIMIZED)
 catRouter.get("/:slug", async (req, res) => {
   try {
     const { slug } = req.params;
@@ -89,13 +65,12 @@ catRouter.get("/:slug", async (req, res) => {
     if (!category)
       return res.status(404).json({ error: "Category not found" });
 
-    // Yahan humne .select() aur .sort() add kar diya hai
     const posts = await Post.find({
       category: category.name,
-      status: "published" // Trash data pehle hi filter ho gaya
+      status: "published"
     })
-    .select("title slug description image createdAt category status") // ❌ Isme "details" content nahi mangwaya, payload chota ho gaya
-    .sort({ createdAt: -1 }); // ⚡ Sorting database level par hi ho gayi
+    .select("title slug description image createdAt category status")
+    .sort({ createdAt: -1 });
 
     res.json(posts);
 
