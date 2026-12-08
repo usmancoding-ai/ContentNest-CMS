@@ -20,7 +20,7 @@ function TrashPosts({ setAlert }) {
       setAlert({ show: true, message: "Failed to load trash posts", type: "error" });
     } finally {
       setLoader(false);
-      setLoading(false); // ✅ FIX
+      setLoading(false);
     }
   };
 

@@ -2,7 +2,7 @@
 
 import { MantineProvider } from "@mantine/core";
 import { LoaderProvider } from "@/context/loaderContext";
-import PushNotification from "@/components/PushNotification";
+import PushNotification from "@/components/PushNotification.jsx";
 import CookieBanner from "@/components/CookieBanner";
 import { useEffect } from "react";
 

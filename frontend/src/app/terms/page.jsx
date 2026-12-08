@@ -9,7 +9,6 @@ export const metadata = {
 };
 
 export default function Page() {
-  // --- TERMS PAGE SCHEMA START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -22,7 +21,6 @@ export default function Page() {
       "url": "https://contentnest.blog"
     }
   };
-  // --- TERMS PAGE SCHEMA END ---
 
   return (
     <>

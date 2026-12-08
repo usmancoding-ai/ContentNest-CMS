@@ -8,13 +8,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FaChevronDown, FaBars } from "react-icons/fa";
 
-// initialCategories ab Layout se prop ke taur par aayengi
 function Header({ initialCategories }) {
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Agar Layout se data nahi milta toh khali array use hogi
   const category = initialCategories || [];
 
   const handleSearch = () => {
@@ -86,7 +84,6 @@ function Header({ initialCategories }) {
           <button onClick={handleSearch}>Search</button>
         </div>
 
-        {/* Mobile Menu */}
         <div className={`mobile-menu ${menuOpen ? "show" : ""}`}>
           <div className="mobile-search aj-search">
             <input

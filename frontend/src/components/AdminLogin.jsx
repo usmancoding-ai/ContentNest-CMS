@@ -23,27 +23,23 @@ export default function AdminLogin({ onLogin }) {
         body: JSON.stringify({ email, password }),
       });
 
-      // Server response error
       if (!res.ok) {
         throw new Error("Server response error");
       }
 
       const data = await res.json();
 
-      // Invalid credentials
       if (!data.success) {
         setError(data.message || "Invalid email or password");
         return;
       }
 
-      // Success
       localStorage.setItem("adminToken", data.token);
       localStorage.setItem("adminName", data.admin.name);
 
       onLogin?.(data);
       router.push("/admin/dashboard");
     } catch (err) {
-      // Network / server errors
       if (err.message === "Failed to fetch") {
         setError("No internet connection or server is down");
       } else {
@@ -61,7 +57,6 @@ export default function AdminLogin({ onLogin }) {
     >
       <h2>Admin Login</h2>
 
-      {/* Error message */}
       {error && <p style={{ color: "red" }}>{error}</p>}
 
       <TextInput

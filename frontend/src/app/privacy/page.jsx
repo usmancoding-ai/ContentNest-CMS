@@ -1,6 +1,5 @@
 import PrivacyClient from "./PrivacyClient";
 
-// SEO Metadata
 export const metadata = {
   title: "Privacy Policy - ContentNest",
   description: "Read the Privacy Policy of ContentNest to understand how we collect, use, and protect your personal information.",
@@ -10,7 +9,6 @@ export const metadata = {
 };
 
 export default function Page() {
-  // --- PRIVACY POLICY SCHEMA START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -23,7 +21,6 @@ export default function Page() {
       "url": "https://contentnest.blog"
     }
   };
-  // --- PRIVACY POLICY SCHEMA END ---
 
   return (
     <>

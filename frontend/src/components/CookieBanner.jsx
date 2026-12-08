@@ -85,14 +85,12 @@ export default function CookieBanner() {
 
   return (
     <>
-      {/* Error message only */}
       {error && (
         <p style={{ color: "red", textAlign: "center" }}>
           {error}
         </p>
       )}
 
-      {/* Bottom Banner */}
       {!showSettings && (
         <div className="cookie-banner-bottom">
           <div className="container cokies-display">
@@ -119,7 +117,6 @@ export default function CookieBanner() {
         </div>
       )}
 
-      {/* Settings Modal */}
       {showSettings && (
         <div className="cookie-modal-overlay">
           <div className="cookie-modal">

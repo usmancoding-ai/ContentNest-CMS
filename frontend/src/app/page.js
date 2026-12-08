@@ -23,7 +23,6 @@ async function getData() {
       mustRead: [...sortedPosts].sort((a, b) => b.views - a.views).slice(0, 6),
       sportsPost: sortedPosts.filter((p) => p.category === "Sports"),
       technologyPost: sortedPosts.filter((p) => p.category === "Technology"),
-      // Latest posts filter
       latestPosts: sortedPosts.filter(p => 
         !p.isBreaking && 
         !p.isFeatured && 
@@ -53,7 +52,6 @@ export default async function Page() {
   }
 
 
-// --- HOME PAGE SCHEMA START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -74,13 +72,11 @@ export default async function Page() {
       }
     }
   };
-  // --- HOME PAGE SCHEMA END ---
 
 
 
   return (
     <>
-      {/* Search aur Brand Schema Google ke liye */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

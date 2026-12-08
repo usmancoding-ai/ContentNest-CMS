@@ -26,11 +26,9 @@ export default function AdminLoginPage() {
 
       if (!res.ok) throw new Error(data.message || "Login failed");
 
-      // Save token & admin name in localStorage
       localStorage.setItem("adminToken", data.token);
       localStorage.setItem("adminName", data.name);
 
-      // Redirect to dashboard
       router.push("/admin/dashboard");
     } catch (err) {
       setError(err.message);

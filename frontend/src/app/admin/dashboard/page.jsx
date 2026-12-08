@@ -14,7 +14,7 @@ import AlertMessage from "../../../components/AlertMessage";
 import TrashPosts from "../../../components/TrashPosts";
 import PostEditUpdate from "../../../components/PostEditUpdata";
 import MediaSidebar from "../../../components/MediaSidebar";
-import Entries from "@/components/Enteries"; // ✅ ADDED
+import Entries from "@/components/Enteries";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -61,7 +61,6 @@ export default function DashboardPage() {
       case "trash-posts":
         return <TrashPosts setAlert={setAlert} />;
 
-      // ✅ CONTACT ENTRIES
       case "contact-entries":
         return <Entries />;
 

@@ -17,7 +17,6 @@ export default async function Page({ params }) {
   const { slug } = await params;
   const categoryName = slug.charAt(0).toUpperCase() + slug.slice(1);
 
-  // Server-side data fetch
   const res = await fetch(`${process.env.NEXT_PUBLIC_API}/category/${slug}`, {
   
   });
@@ -26,9 +25,7 @@ export default async function Page({ params }) {
 
   const initialPosts = data
     
-    // .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-  // --- CATEGORY SCHEMA START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -45,11 +42,9 @@ export default async function Page({ params }) {
       }))
     }
   };
-  // --- CATEGORY SCHEMA END ---
 
   return (
     <>
-      {/* Category Schema Script */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

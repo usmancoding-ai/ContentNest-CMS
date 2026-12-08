@@ -17,7 +17,6 @@ categories = []
 }) {
 const { visibleCount, loadingMore, handleLoadMore } = useLoadMore(5);
 
-// FIXED: Yahan 'latestPosts' use kiya hai jo props se aa raha hai
 const visibleLatestPosts = latestPosts ? latestPosts.slice(0, visibleCount) : [];
 
 const getCategorySlug = (catName) => {

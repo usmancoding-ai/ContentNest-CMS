@@ -1,4 +1,3 @@
-// src/app/contact/page.jsx
 import ContactClient from "./ContactClient";
 
 export const metadata = {
@@ -10,7 +9,6 @@ export const metadata = {
 };
 
 export default function Page() {
-  // --- CONTACT PAGE SCHEMA START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -29,7 +27,6 @@ export default function Page() {
       }
     }
   };
-  // --- CONTACT PAGE SCHEMA END ---
 
   return (
     <>

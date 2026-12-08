@@ -1,11 +1,8 @@
-// src/app/sitemap.js
-
 export default async function sitemap() {
   const baseUrl = 'https://contentnest.blog';
   const backendUrl = process.env.NEXT_PUBLIC_API; 
 
   try {
-    // 1. Static Pages define karein (About, Terms wagera)
     const staticPages = [
       {
         url: `${baseUrl}/about`,
@@ -31,10 +28,8 @@ export default async function sitemap() {
         changeFrequency: 'monthly',
         priority: 0.5,
       },
-      // Aap yahan mazeed pages (e.g. /contact) bhi add kar sakte hain
     ];
 
-    // 2. Tamam posts ki list fetch karein
     const response = await fetch(`${backendUrl}/posts`, {
       cache: 'no-store'
     });
@@ -49,7 +44,6 @@ export default async function sitemap() {
       priority: 0.7,
     })) : [];
 
-    // 3. Home, Static Pages aur Posts ko merge karke return karein
     return [
       {
         url: baseUrl,
@@ -57,7 +51,7 @@ export default async function sitemap() {
         changeFrequency: 'daily',
         priority: 1,
       },
-      ...staticPages, // Yahan About aur Terms add ho gaye
+      ...staticPages,
       ...postUrls,
     ];
   } catch (error) {

@@ -1,4 +1,3 @@
-// src/app/posts/[slug]/PostClient.jsx
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -24,12 +23,8 @@ const [copied, setCopied] = useState(false);
 
 
 useEffect(() => {
-// Loader ko band karne ke liye (100ms delay)
-
-
 if (!post) return;
 
-// 1. Related Posts Fetching
 if (post.category) {
 fetch(`${process.env.NEXT_PUBLIC_API}/category/${post.category.toLowerCase().replace(/\s+/g, "-")}`)
 .then((res) => res.json())
@@ -42,10 +37,8 @@ setRelatedPosts(filtered);
 .finally(() => setLoadingRelated(false));
 }
 
-// 2. View Count Update
 fetch(`${process.env.NEXT_PUBLIC_API}/posts/${slug}/view`, { method: "POST" });
 
-// return () => clearTimeout(loaderTimer);
 }, [slug, post]);
 
 const visibleRelated = relatedPosts.slice(0, visibleCount);
@@ -88,9 +81,6 @@ return (
 
 
               <div className="share-wrapper">
-                {/* <button className="share-btn">
-                  <FaShareAlt />
-                </button> */}
                 <div className="share-dropdown">
                   <a href={`https://www.facebook.com/sharer/sharer.php?u=${typeof window !=='undefined' ?
                     window.location.href : '' }`} target="_blank" rel="noreferrer">
@@ -120,7 +110,6 @@ return (
             </div>
 
             <div className="img-details">
-              {/* Wapas normal img tag use kiya ha */}
               <img src={post.image} alt={post.title} />
             </div>
 
@@ -144,7 +133,6 @@ return (
                   <Link href={`/posts/${item.slug}`}>{item.title}</Link>
                 </h4>
                 <Link href={`/category/${item.category ? item.category.toLowerCase().replace(/\s+/g, "-" ) : "#" }`}>
-                {/* <small>{item.category}</small> */}
                 </Link>
               </div>
             </div>

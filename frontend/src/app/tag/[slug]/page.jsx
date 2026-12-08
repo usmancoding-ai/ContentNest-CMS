@@ -19,7 +19,6 @@ export default async function Page({ params }) {
   const { slug } = await params;
   const tagName = decodeURIComponent(slug).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
-  // Server-side fetching for Tags
   const res = await fetch(`${process.env.NEXT_PUBLIC_API}/tags/posts/tag/${slug}`, {
   
   });
@@ -30,7 +29,6 @@ export default async function Page({ params }) {
     .filter(post => post.status !== "trash")
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-  // --- TAG PAGE SCHEMA START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -47,7 +45,6 @@ export default async function Page({ params }) {
       })),
     },
   };
-  // --- TAG PAGE SCHEMA END ---
 
   return (
     <>

@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
 
-// Loader Component
 function Loader() {
   return (
     <div className="trash-post-loader">
@@ -15,14 +14,12 @@ function CategoryForm({ setAlert }) {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Fetch categories
   const fetchCategories = async () => {
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API}/category`);
       const data = await res.json();
       setCategories(data);
     } catch (error) {
-      // fail silently
     }
   };
 
@@ -30,12 +27,10 @@ function CategoryForm({ setAlert }) {
     fetchCategories();
   }, []);
 
-  // Add category with duplicate check
   const catHandle = async (e) => {
     e.preventDefault();
     if (!cate.trim()) return;
 
-    // 🔒 Check for duplicate
     const exists = categories.some(
       (c) => c.name.toLowerCase() === cate.trim().toLowerCase()
     );
@@ -86,7 +81,6 @@ function CategoryForm({ setAlert }) {
     }
   };
 
-  // Delete category cleanly
   const handleDelete = async (id) => {
     setLoading(true);
     try {
@@ -129,7 +123,6 @@ function CategoryForm({ setAlert }) {
     <div className="trash-posts">
       <h2>Category Management</h2>
 
-      {/* Form */}
       <form onSubmit={catHandle} style={{ marginBottom: "20px" }}>
         <div className="new-cate trash-post-buttons">
           <input
@@ -146,7 +139,6 @@ function CategoryForm({ setAlert }) {
         </div>
       </form>
 
-      {/* List */}
       <ul className="p-0">
         {categories.length === 0 && !loading && (
           <li className="empty">No categories available</li>

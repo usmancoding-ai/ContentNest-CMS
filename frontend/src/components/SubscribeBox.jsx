@@ -1,4 +1,3 @@
-// components/SubscribeBox.jsx
 "use client";
 import Link from "next/link";
 import { useState } from "react";
@@ -18,16 +17,16 @@ export default function SubscribeBox() {
                 body: JSON.stringify({ email }),
             });
 
-            const data = await res.json(); // backend se message le lo
+            const data = await res.json();
 
             if (res.ok) {
-                setMsg(data.message); // "Subscribed successfully!"
-                setEmail(""); // form clear
+                setMsg(data.message);
+                setEmail("");
             } else {
-                setMsg(data.message); // "Email already subscribed" ya "Email required"
+                setMsg(data.message);
             }
         } catch (err) {
-            setMsg("Something went wrong."); // network ya server error
+            setMsg("Something went wrong.");
         }
     };
 

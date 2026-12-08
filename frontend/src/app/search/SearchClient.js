@@ -44,7 +44,7 @@ export default function SearchResults() {
 
     if (sortBy === "date") {
       filtered.sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime() // ✅ FIX
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       );
     } else {
       filtered.sort(
@@ -107,7 +107,6 @@ export default function SearchResults() {
 
                         <p>{post.description}</p>
 
-                        {/* ✅ DATE ADDED */}
                         <p className="search-cate">
                           {formatDate(post.createdAt)}
                         </p>

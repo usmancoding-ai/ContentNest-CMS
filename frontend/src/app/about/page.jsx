@@ -9,7 +9,6 @@ export const metadata = {
 };
 
 export default function Page() {
-  // --- ABOUT PAGE SCHEMA START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
@@ -24,7 +23,6 @@ export default function Page() {
       "description": "A global knowledge hub providing the latest news, sports updates, and in-depth articles."
     }
   };
-  // --- ABOUT PAGE SCHEMA END ---
 
   return (
     <>

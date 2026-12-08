@@ -1,5 +1,4 @@
 "use client";
-// frontend/components/PostViewer.jsx
 import React, { useEffect, useState } from "react";
 
 function PostViewer() {

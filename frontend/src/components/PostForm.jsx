@@ -76,12 +76,10 @@ function PostForm({ setAlert }) {
   const [metaTitle, setMetaTitle] = useState("");
   const [metaDescription, setMetaDescription] = useState("");
   const [metaKeywords, setMetaKeywords] = useState("");
-  // Add in useState at top
   const [isBreaking, setIsBreaking] = useState(false);
   const [isFeatured, setIsFeatured] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // TipTap Editor with resize support
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -105,14 +103,12 @@ function PostForm({ setAlert }) {
       },
     };
   },
-  // addNodeView ko yahan se hata diya gaya hai (Delete it)
 }),
 
                    
 Link.configure({
   openOnClick: false,
   HTMLAttributes: {
-    // Yahan target: '_blank' ko DELETE kar dena hai ya remove karna hai
     target: null, 
     rel: null,
   },
@@ -126,7 +122,6 @@ Link.configure({
     immediatelyRender: false,
   });
 
-  // Insert image
   const insertImage = (url) => {
     if (!editor) return;
 
@@ -144,7 +139,6 @@ Link.configure({
     }, 100);
   };
 
-  // Delete image
   const deleteImageFromEditor = (url) => {
     if (!editor) return;
 
@@ -163,14 +157,6 @@ Link.configure({
     setMediaImages((prev) => prev.filter((i) => i.id !== id));
     if (img) deleteImageFromEditor(img.url);
   };
-
-
-  // const uploadImage = (file) => {
-  //   const url = URL.createObjectURL(file);
-  //   setMediaImages((prev) => [...prev, { id: Date.now(), url }]);
-  // };
-  
-
   const uploadImage = async (file) => {
   const formData = new FormData();
   formData.append("image", file);
@@ -182,25 +168,21 @@ Link.configure({
 
   const data = await res.json();
 
-  // Cloudinary URL save
   setMediaImages((prev) => [
     ...prev,
     { id: Date.now(), url: data.url }
   ]);
 };
 
-  // Resize image
   const resizeImage = (width) => {
     if (!editor) return;
     editor.chain().focus().updateAttributes("image", { width }).run();
   };
 
-  // Slug
   useEffect(() => {
     setSlug(title.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-"));
   }, [title]);
 
-  // Preview
   useEffect(() => {
     if (!image) return setPreview(null);
     const url = URL.createObjectURL(image);
@@ -208,7 +190,6 @@ Link.configure({
     return () => URL.revokeObjectURL(url);
   }, [image]);
   
-  // Fetch categories and tags
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -230,52 +211,6 @@ Link.configure({
 
   
 
-//   useEffect(() => {
-//   const handleBeforeUnload = (e) => {
-//     // Agar loading ho rahi hai (yani publish button dab chuka hai), toh alert mat dikhao
-//     if (loading) return;
-
-//     const isFormDirty = title.trim() !== "" || (details !== "" && details !== "<p>Start writing your post...</p>");
-//     if (isFormDirty) {
-//       e.preventDefault();
-//       e.returnValue = ""; 
-//     }
-//   };
-
-//   const handleSidebarClick = (e) => {
-//     // Agar loading ho rahi hai, toh sidebar click par bhi alert mat dikhao
-//     if (loading) return;
-
-//     const sidebarItem = e.target.closest(".sidebar-item") || e.target.closest("button");
-//     const isEditorClick = e.target.closest(".editor-toolbar") || e.target.closest(".tip-tap-editor");
-//     const isFormDirty = title.trim() !== "" || (details !== "" && details !== "<p>Start writing your post...</p>");
-
-//     // Agar sidebar par click hai, editor ke bahar hai, aur form mein data hai
-//     if (sidebarItem && !isEditorClick && isFormDirty) {
-//       const confirmLeave = window.confirm("You have unsaved changes. Do you really want to switch tabs?");
-//       if (!confirmLeave) {
-//         e.stopPropagation();
-//         e.preventDefault();
-//       }
-//     }
-//   };
-
-//   window.addEventListener("beforeunload", handleBeforeUnload);
-//   document.addEventListener("click", handleSidebarClick, true);
-
-//   return () => {
-//     window.removeEventListener("beforeunload", handleBeforeUnload);
-//     document.removeEventListener("click", handleSidebarClick, true);
-//   };
-// }, [title, details, loading]); // loading dependency yahan bohat zaroori hai
-
-
-
-  
-
-
-  
-  // Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -303,10 +238,8 @@ Link.configure({
       const data = await res.json();
 
       if (res.ok) {
-        // ✅ Success
         setAlert?.({ show: true, message: "Post added successfully", type: "success" });
 
-        // Reset form
         setTitle("");
         setDescription("");
         setDetails("<p>Start writing your post...</p>");
@@ -324,7 +257,6 @@ Link.configure({
         setMetaDescription("");
         setMetaKeywords("");
       } else {
-        // ⚠️ Duplicate slug or other backend error
         setAlert?.({ show: true, message: data.error || "Failed to add post", type: "error" });
       }
     } catch (err) {
@@ -376,7 +308,6 @@ Link.configure({
   Quote Box
 </button>
                 
-                {/* IMAGE RESIZE */}
                 <button type="button" onClick={() => resizeImage("200px")}>Small</button>
                 <button type="button" onClick={() => resizeImage("400px")}>Medium</button>
                 <button type="button" onClick={() => resizeImage("700px")}>Large</button>
@@ -460,7 +391,6 @@ Link.configure({
           <div className="breaking-sec">
             <div>
               <label className="check-style"> Breaking
-                {/* // In JSX, checkboxes are correct */}
                 <input
                   type="checkbox"
                   checked={isBreaking}

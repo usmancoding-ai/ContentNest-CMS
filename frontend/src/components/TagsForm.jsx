@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
 
-// Loader Component
 function Loader() {
   return (
     <div className="trash-post-loader">
@@ -15,7 +14,6 @@ function TagsForm({ setAlert }) {
   const [tags, setTags] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Fetch tags
   const fetchTags = async () => {
     setLoading(true);
     try {
@@ -24,7 +22,6 @@ function TagsForm({ setAlert }) {
       const data = await res.json();
       setTags(data);
     } catch (err) {
-      // silent fail + alert
       setAlert({ show: true, message: "Failed to load tags", type: "error" });
     } finally {
       setLoading(false);
@@ -35,12 +32,10 @@ function TagsForm({ setAlert }) {
     fetchTags();
   }, []);
 
-  // Add tag with duplicate check
   const tagHandle = async (e) => {
     e.preventDefault();
     if (!tag.trim()) return;
 
-    // 🔒 Duplicate check
     const exists = tags.some(
       (t) => t.name.toLowerCase() === tag.trim().toLowerCase()
     );
@@ -78,7 +73,6 @@ function TagsForm({ setAlert }) {
     }
   };
 
-  // Delete tag cleanly
   const handleDelete = async (id) => {
     setLoading(true);
     try {
@@ -113,7 +107,7 @@ function TagsForm({ setAlert }) {
     <div className="trash-posts">
       <h2>Tag Management</h2>
 
-      <form onSubmit={tagHandle} className="trash-post-buttons" style={{ marginBottom: "20px" }}>
+      <form onSubmit={tagHandle} className="trash-post-buttons new-cate" style={{ marginBottom: "20px" }}>
         <input
           type="text"
           value={tag}

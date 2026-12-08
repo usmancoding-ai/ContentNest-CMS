@@ -25,7 +25,7 @@ export default function MediaManager({ onSelect }) {
       const data = await res.json();
 
       if (data.url) {
-        const imgTag = `<img src="${data.url}" />`; // 🔥 IMPORTANT
+        const imgTag = `<img src="${data.url}" />`;
 
         setMediaList((prev) => [data.url, ...prev]);
 

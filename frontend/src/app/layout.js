@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import NextTopLoader from 'nextjs-toploader';
 const inter = Inter({ subsets: ["latin"] });
 
-// Categories fetch karne ka function
 async function getCategories() {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API}/category`, {
@@ -22,7 +21,6 @@ async function getCategories() {
   }
 }
 
-// Footer ke liye Posts fetch karne ka function
 async function getFooterPosts() {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API}/posts`, {
@@ -30,7 +28,6 @@ async function getFooterPosts() {
     });
     if (!res.ok) return [];
     const data = await res.json();
-    // Breaking aur Featured posts ko filter aur sort kiya
     return data
       .filter((p) => p.isBreaking || p.isFeatured)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
@@ -82,7 +79,6 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  // Dono data calls parallel mein chalengi
   const [categories, footerPosts] = await Promise.all([
     getCategories(),
     getFooterPosts()
@@ -111,13 +107,11 @@ export default async function RootLayout({ children }) {
 
         <h1 style={{ display: "none" }}>ContentNest</h1>
         <Providers>
-          {/* Header persistent rahega */}
           <Header initialCategories={categories} />
           
           <NextTopLoader color="#006cb1" showSpinner={false} />
           {children}
 
-          {/* Footer persistent rahega aur data server se lega */}
           <Footer initialPosts={footerPosts} />
         </Providers>
       </body>

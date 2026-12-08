@@ -1,212 +1,3 @@
-
-// "use client";
-
-// import React, { useState, useEffect } from "react";
-// import PageLoader from "./PageLoader";
-// import "./UI.css";
-
-// function Loader() {
-//   return (
-//     <div className="pl-loader">
-//       <div className="pl-spinner"></div>
-//     </div>
-//   );
-// }
-
-// function PostList({ postlist, setPostlist, setEditPost, fetchData, setAlert }) {
-//   const [editingStatusId, setEditingStatusId] = useState(null);
-//   const [loader, setLoader] = useState(false);
-//   const [loading, setLoading] = useState(true);
-
-//   // DELETE
-//   const delHandle = async (id) => {
-//     setLoader(true);
-//     try {
-//       await fetch(`${process.env.NEXT_PUBLIC_API}/posts/${id}`, {
-//         method: "DELETE",
-//       });
-
-//       setPostlist((prev) => prev.filter((c) => c._id !== id));
-
-//       setAlert?.({
-//         show: true,
-//         message: "Post deleted successfully!",
-//         type: "success",
-//       });
-//     } catch (err) {
-//       setAlert?.({
-//         show: true,
-//         message: "Failed to delete post.",
-//         type: "error",
-//       });
-//     } finally {
-//       setLoader(false);
-//     }
-//   };
-
-//   // UPDATE STATUS (FIXED)
-//   const updateStatus = async (id, status) => {
-//     setLoader(true);
-
-//     try {
-//       const res = await fetch(
-//         `${process.env.NEXT_PUBLIC_API}/posts/${id}/status`,
-//         {
-//           method: "PUT",
-//           headers: { "Content-Type": "application/json" },
-//           body: JSON.stringify({ status }),
-//         }
-//       );
-
-//       const updatedPost = await res.json();
-
-//       // 🔥 instant UI update
-//       setPostlist((prev) =>
-//         prev.map((p) => (p._id === id ? updatedPost : p))
-//       );
-
-//       setEditingStatusId(null);
-
-//       setAlert?.({
-//         show: true,
-//         message: "Status updated successfully!",
-//         type: "success",
-//       });
-//     } catch (err) {
-//       setAlert?.({
-//         show: true,
-//         message: "Failed to update status.",
-//         type: "error",
-//       });
-//     } finally {
-//       setLoader(false);
-//     }
-//   };
-
-//   // LOAD DATA
-//   useEffect(() => {
-//     const load = async () => {
-//       setLoading(true);
-//       await fetchData();
-//       setLoading(false);
-//     };
-
-//     load();
-//   }, []);
-
-//   if (loading || !postlist) return <PageLoader />;
-
-//   return (
-//     <div className="pl-container">
-//       <h2 className="pl-main-heading">Post List</h2>
-
-//       {postlist.length === 0 && !loader && (
-//         <p className="pl-empty">No posts available</p>
-//       )}
-
-//       <table className="pl-table">
-//         <thead>
-//           <tr>
-//             <th>#</th>
-//             <th>Title</th>
-//             <th>Category</th>
-//             <th>Tags</th>
-//             <th>Breaking</th>
-//             <th>Featured</th>
-//             <th>Status</th>
-//             <th>Date</th>
-//             <th>Actions</th>
-//           </tr>
-//         </thead>
-
-//         <tbody>
-//           {postlist.map((post, index) => (
-//             <tr
-//               key={post._id}
-//               className={
-//                 post.status === "draft"
-//                   ? "draft-row"
-//                   : post.status === "pending"
-//                   ? "pending-row"
-//                   : post.status === "published"
-//                   ? "published-row"
-//                   : ""
-//               }
-//             >
-//               <td>{index + 1}</td>
-//               <td className="pl-title-cell">
-//                 {post.image && (
-//                   <img
-//                     src={post.image}
-//                     alt={post.title}
-//                     className="pl-thumbnail"
-//                   />
-//                 )}
-//                 {post.title}
-//               </td>
-
-//               <td>{post.category}</td>
-//               <td>{post.tags}</td>
-//               <td>{post.isBreaking ? "Yes" : "No"}</td>
-//               <td>{post.isFeatured ? "Yes" : "No"}</td>
-
-//               {/* STATUS BUTTON */}
-//               <td>
-//                 <button className="status-btn">
-//                   {post.status}
-//                 </button>
-//               </td>
-
-//               <td>{new Date(post.createdAt).toLocaleString()}</td>
-
-//               <td className="pl-actions-cell">
-//                 <button onClick={() => delHandle(post._id)} disabled={loader}>
-//                   Delete
-//                 </button>
-
-//                 <button onClick={() => setEditPost(post)} disabled={loader}>
-//                   Edit
-//                 </button>
-
-//                 <button
-//                   onClick={() =>
-//                     setEditingStatusId(
-//                       editingStatusId === post._id ? null : post._id
-//                     )
-//                   }
-//                   disabled={loader}
-//                 >
-//                   Quick Edit ({post.status})
-//                 </button>
-
-//                 {editingStatusId === post._id && (
-//                   <select
-//                     defaultValue={post.status || "draft"}
-//                     onChange={(e) =>
-//                       updateStatus(post._id, e.target.value)
-//                     }
-//                     disabled={loader}
-//                   >
-//                     <option value="draft">Draft</option>
-//                     <option value="published">Published</option>
-//                     <option value="pending">Pending</option>
-//                   </select>
-//                 )}
-
-//                 {loader && <Loader />}
-//               </td>
-//             </tr>
-//           ))}
-//         </tbody>
-//       </table>
-//     </div>
-//   );
-// }
-
-// export default PostList;
-
-
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -236,7 +27,10 @@ function PostList({
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState([]);
 
-  // LOAD DATA
+  // Client-side pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const postsPerPage = 10;
+
   useEffect(() => {
     const load = async () => {
       setLoading(true);
@@ -246,7 +40,10 @@ function PostList({
     load();
   }, []);
 
-  // FILTER
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, filter]);
+
   const filteredPosts = (postlist || [])
     .filter((post) =>
       post.title.toLowerCase().includes(search.toLowerCase())
@@ -255,7 +52,14 @@ function PostList({
       filter === "all" ? true : post.status === filter
     );
 
-  // DELETE SINGLE (DOUBLE CONFIRM)
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / postsPerPage));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const startIndex = (safeCurrentPage - 1) * postsPerPage;
+  const paginatedPosts = filteredPosts.slice(
+    startIndex,
+    startIndex + postsPerPage
+  );
+
   const delHandle = async (id) => {
     if (!confirm("Are you sure?")) return;
     if (!confirm("This will permanently delete. Continue?")) return;
@@ -278,7 +82,6 @@ function PostList({
     }
   };
 
-  // STATUS UPDATE
   const updateStatus = async (id, status) => {
     setLoader(true);
     try {
@@ -309,7 +112,6 @@ function PostList({
     }
   };
 
-  // SELECT TOGGLE
   const toggleSelect = (id) => {
     if (selected.includes(id)) {
       setSelected(selected.filter((i) => i !== id));
@@ -318,7 +120,6 @@ function PostList({
     }
   };
 
-  // SELECT ALL
   const selectAll = () => {
     if (selected.length === filteredPosts.length) {
       setSelected([]);
@@ -327,7 +128,6 @@ function PostList({
     }
   };
 
-  // BULK DELETE (DOUBLE CONFIRM)
   const deleteSelected = async () => {
     if (!selected.length) return;
 
@@ -365,7 +165,6 @@ function PostList({
   return (
     <div className="pl-container">
 
-      {/* TOP BAR */}
       <div style={{ display: "flex", gap: 10, marginBottom: 10 }}>
         <input
           type="text"
@@ -413,9 +212,9 @@ function PostList({
         </thead>
 
         <tbody>
-          {filteredPosts.map((post, index) => (
-            <tr key={post._id}
-          
+          {paginatedPosts.map((post, index) => (
+            <tr
+              key={post._id}
               className={
                 post.status === "draft"
                   ? "draft-row"
@@ -435,7 +234,7 @@ function PostList({
                 />
               </td>
 
-              <td>{index + 1}</td>
+              <td>{startIndex + index + 1}</td>
 
               <td className="pl-title-cell">
                 {post.image && (
@@ -504,6 +303,36 @@ function PostList({
           ))}
         </tbody>
       </table>
+
+      {filteredPosts.length > 0 && (
+        <div className="pl-pagination">
+          <button
+            onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+            disabled={safeCurrentPage === 1}
+          >
+            Prev
+          </button>
+
+          {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
+            <button
+              key={pageNum}
+              onClick={() => setCurrentPage(pageNum)}
+              className={safeCurrentPage === pageNum ? "active-page" : ""}
+            >
+              {pageNum}
+            </button>
+          ))}
+
+          <button
+            onClick={() =>
+              setCurrentPage((prev) => Math.min(totalPages, prev + 1))
+            }
+            disabled={safeCurrentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      )}
 
     </div>
   );

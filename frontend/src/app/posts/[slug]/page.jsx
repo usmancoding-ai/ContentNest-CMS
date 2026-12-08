@@ -1,4 +1,3 @@
-// src/app/posts/[slug]/page.jsx
 import PostClient from "./PostClient";
 
 export async function generateMetadata({ params }) {
@@ -56,16 +55,13 @@ export default async function Page({ params }) {
   if (!res.ok) return <div>Post not found</div>;
   
   const post = await res.json();
-  // 1. Saari posts fetch karein (Jaise Home page par ho raha hai)
 const allPostsRes = await fetch(`${process.env.NEXT_PUBLIC_API}/posts`, { next: { revalidate: 60 } });
 const allPosts = allPostsRes.ok ? await allPostsRes.json() : [];
 
-// 2. Views ke mutabiq top 6 posts filter karein
 const mustReadData = Array.isArray(allPosts) 
   ? [...allPosts].sort((a, b) => b.views - a.views).slice(0, 10) 
   : [];
 
-  // --- SCHEMA MARKUP START ---
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -76,7 +72,7 @@ const mustReadData = Array.isArray(allPosts)
     "dateModified": post.updatedAt || post.createdAt,
     "author": [{
         "@type": "Person",
-        "name": "ContentNest Team", // Aap apna naam bhi likh sakte hain
+        "name": "ContentNest Team",
         "url": "https://contentnest.blog"
     }],
     "publisher": {
@@ -84,15 +80,13 @@ const mustReadData = Array.isArray(allPosts)
       "name": "ContentNest",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://contentnest.blog/favicon.jpg" // Aapka logo URL
+        "url": "https://contentnest.blog/favicon.jpg"
       }
     }
   };
-  // --- SCHEMA MARKUP END ---
 
   return (
     <>
-      {/* Google ko batane ke liye ke ye News Article hai */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

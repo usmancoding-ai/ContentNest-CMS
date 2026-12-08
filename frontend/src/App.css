@@ -3,36 +3,33 @@
 .prose blockquote {
   border-left: 5px solid #0070f3 !important;
   background-color: #f0f7ff !important;
-  padding: 20px 25px !important; /* Padding thori barha di hai */
+  padding: 20px 25px !important;
   margin: 25px 0 !important;
   border-radius: 6px;
   font-style: normal !important;
-  color: #0070f3; /* Text color ko thora dark rakha hai taake readability achi ho */
+  color: #0070f3;
 }
 
-/* Heading styling */
 .tip-tap-editor blockquote strong,
 .prose blockquote strong {
   color: #0070f3;
   display: block;
-  margin-bottom: 12px; /* Heading aur list ke darmiyan gap */
+  margin-bottom: 12px;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 1.1rem;
 }
 
-/* List items ka gap aur line height */
 .tip-tap-editor blockquote ul li,
 .prose blockquote ul li {
-  line-height: 1.6 !important; /* Line ke darmiyan space */
-  margin-bottom: 10px !important; /* Har point ke baad gap */
+  line-height: 1.6 !important;
+  margin-bottom: 10px !important;
   list-style-type: disc;
   margin-left: 15px;
 }
 .tip-tap-editor blockquote ul li p{
   color: #0070f3 !important;
 }
-/* Akhri point ke baad extra margin na ho */
 .tip-tap-editor blockquote ul li:last-child,
 .prose blockquote ul li:last-child {
   margin-bottom: 0 !important;
@@ -41,7 +38,7 @@
 
 
 .draft-row {
-  background: #d4f8d4 !important; /* green */
+  background: #d4f8d4 !important;
 }
 
 .post-details-content a{
@@ -58,11 +55,11 @@
 }
 
 .pending-row {
-  background: #d4f8d4 !important; /* green */
+  background: #d4f8d4 !important;
 }
 
 .published-row {
-  background: #d4e6ff; /* blue */
+  background: #d4e6ff;
 }
 
 .status-btn {
@@ -324,17 +321,7 @@ body {
 }
 
 /* TrashPosts */
-.trash-posts {
-  /* max-width: 800px; */
-  margin: 20px auto;
-  padding: 10px;
-}
 
-.trash-posts h2 {
-
-  margin-bottom: 20px;
-  color: #333;
-}
 
 .trash-post-item {
   display: flex;
@@ -399,15 +386,7 @@ body {
 
 /* CategoryForm / PostList / TrashPosts shared styling */
 
-.trash-posts {
 
-  margin: 20px auto;
-  padding: 15px;
-  font-family: Arial, sans-serif;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
 
 
 
@@ -545,11 +524,217 @@ body {
 }
 
 /* No items */
-.trash-posts ul li.empty {
+
+/* Category Management Container */
+.trash-posts {
+  max-width: 780px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+}
+
+.trash-posts h2 {
+  margin: 0 0 18px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+/* Add Category Form Bar */
+.new-cate.trash-post-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.new-cate input[type="text"] {
+  flex: 1;
+  min-width: 220px;
+  height: 42px;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.new-cate input[type="text"]:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.new-cate input[type="text"]:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Primary Add Button */
+.new-cate button[type="submit"] {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.new-cate button[type="submit"]:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.new-cate button[type="submit"]:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.new-cate button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Categories List */
+.trash-posts ul.p-0 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trash-posts li.empty {
+  padding: 24px;
   text-align: center;
-  color: #777;
-  font-style: italic;
-  padding: 15px 0;
+  font-size: 0.95rem;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+/* Individual Category Row */
+.trash-post-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  color: #475569;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.trash-post-item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.trash-post-item > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 8px;
+}
+
+.trash-post-item strong {
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+/* Row Action Area */
+.trash-post-item .trash-post-buttons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trash-post-item .trash-post-buttons button {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.trash-post-item .trash-post-buttons button:hover:not(:disabled) {
+  color: #ffffff;
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.trash-post-item .trash-post-buttons button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Spinner Loader */
+.trash-post-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: categorySpin 0.7s linear infinite;
+}
+
+@keyframes categorySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .trash-posts {
+    margin: 12px;
+    padding: 16px;
+  }
+
+  .trash-post-item {
+    flex-wrap: wrap;
+  }
+
+  .trash-post-item .trash-post-buttons {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
 
 /* Form input */
@@ -568,7 +753,6 @@ body {
 .post-form {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  /* left bada, right chota */
   gap: 20px;
 
   background: #fff;
@@ -659,11 +843,6 @@ body {
   pointer-events: none;
 }
 
-/* Icon size */
-/* .mantine-ComboboxChevron-chevron {
-  width: 14px !important;
-  height: 14px !important;
-} */
 
 /* Dropdown */
 .mantine-Combobox-dropdown {
@@ -736,9 +915,6 @@ body {
   background: #e0e0e0 !important;
 }
 
-/* .mantine-Select-dropdown{
-  position: absolute;
-} */
 /* Fix Mantine Textarea and Select border overlap */
 .post-form .mantine-Textarea-root,
 .post-form .mantine-Select-root,
@@ -764,9 +940,6 @@ body {
 
 }
 
-/* li{
-  list-style-type: none;
-} */
 .mantine-ScrollArea-viewport{
   overflow: unset !important;
 }
@@ -791,8 +964,8 @@ body {
 
 .pl-table {
   width: 100%;
-  border-collapse: separate; /* important for gap */
-  border-spacing: 0 10px; /* vertical gap between rows */
+  border-collapse: separate;
+  border-spacing: 0 10px;
 }
 
 .pl-table th, .pl-table td {
@@ -800,7 +973,7 @@ body {
   padding: 8px;
   text-align: left;
   vertical-align: middle;
-  background: #fff; /* white background for spacing effect */
+  background: #fff;
 }
 
 .pl-table th {
@@ -836,9 +1009,7 @@ body {
 
 /* Shadow for rows */
 .pl-table td {
-  border: none; /* remove inner borders for clean gap */
-  /* box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-  border-radius: 5px; */
+  border: none;
 }
 
 .pl-actions-cell button, .pl-actions-cell select {

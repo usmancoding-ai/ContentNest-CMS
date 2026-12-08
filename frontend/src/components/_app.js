@@ -1,4 +1,3 @@
-// src/components/_app.js
 "use client";
 
 import { useEffect } from "react";

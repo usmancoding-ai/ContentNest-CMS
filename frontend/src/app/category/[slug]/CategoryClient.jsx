@@ -18,14 +18,6 @@ function formatDate(date) {
 export default function CategoryClient({ initialPosts, slug }) {
   const [posts] = useState(initialPosts || []);
   const { visibleCount, loadingMore, handleLoadMore } = useLoadMore(10);
-  // const [showLoader, setShowLoader] = useState(true);
-
-  // PageLoader ko thori dair dikhane ke liye (jaise pehle tha)
-  // useEffect(() => {
-  //   const timer = setTimeout(() => setShowLoader(false), 100); 
-  //   return () => clearTimeout(timer);
-  // }, []);
-
   const topPosts = posts.slice(0, 9);
   const remainingPosts = posts.slice(9);
   const visiblePosts = remainingPosts.slice(0, visibleCount);
@@ -33,11 +25,6 @@ export default function CategoryClient({ initialPosts, slug }) {
   return (
     <>
    
-      {/* {showLoader ? (
-        <PageLoader />
-      ) : ( */}
-
-
         <main className="container">
           <h1 className="category-title">{slug?.toUpperCase()}</h1>
 
@@ -137,8 +124,6 @@ export default function CategoryClient({ initialPosts, slug }) {
           )}
         </main>
 
-       {/* )} */}
-     
     </>
   );
 }

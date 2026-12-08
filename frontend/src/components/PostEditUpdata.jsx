@@ -1,6 +1,4 @@
 
-
-// 
 "use client";
 
 import { useEffect, useState, useRef } from "react";
@@ -81,7 +79,6 @@ const [mediaImages, setMediaImages] = useState([]);
 const removeImage = (id) => {
   const img = mediaImages.find((i) => i.id === id);
   setMediaImages((prev) => prev.filter((i) => i.id !== id));
-  // Editor se image delete karne wala optional part:
   if (img && editor) {
     editor.chain().focus().command(({ tr, state }) => {
       state.doc.descendants((node, pos) => {
@@ -139,35 +136,16 @@ Image.extend({
     immediatelyRender: false,
   });
 
-  // ✅ FIXED IMAGE INSERT
   const insertImageInEditor = (url) => {
     if (!editor) return;
 
     editor.chain().focus().setImage({ src: url, width: "300px" }).run();
 
-    // 🔥 force update
     setTimeout(() => {
       setDetails(editor.getHTML());
     }, 100);
   };
 
-  // ✅ CLOUDINARY UPLOAD
-  // const uploadImage = async (file) => {
-  //   const formData = new FormData();
-  //   formData.append("image", file);
-
-  //   const res = await fetch(`${process.env.NEXT_PUBLIC_API}/media/upload`, {
-  //     method: "POST",
-  //     body: formData,
-  //   });
-
-  //   const data = await res.json();
-  //   insertImageInEditor(data.url);
-  // };
-
-
-
-  // ✅ Naya Upload logic jo list mein image add karega
 const uploadImage = async (file) => {
   const formData = new FormData();
   formData.append("image", file);
@@ -179,13 +157,11 @@ const uploadImage = async (file) => {
 
   const data = await res.json();
   
-  // Media Manager ki list mein image add ho rahi hai
   setMediaImages((prev) => [...prev, { id: Date.now(), url: data.url }]);
 };
 
   
 
-  // ✅ LOAD EDIT DATA (FIXED)
   useEffect(() => {
   if (editPost && editor) {
     setTitle(editPost.title || "");
@@ -208,12 +184,10 @@ const uploadImage = async (file) => {
   }
 }, [editPost, editor]);
 
-  // slug
   useEffect(() => {
     setSlug(title.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-"));
   }, [title]);
 
-  // preview
   useEffect(() => {
     if (!image) return;
     const url = URL.createObjectURL(image);
@@ -221,7 +195,6 @@ const uploadImage = async (file) => {
     return () => URL.revokeObjectURL(url);
   }, [image]);
 
-  // submit
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -267,11 +240,6 @@ const uploadImage = async (file) => {
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" />
           <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="Slug" />
           <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description" />
-
-          {/* upload */}
-          {/* <input type="file" onChange={(e) => uploadImage(e.target.files[0])} /> */}
-
-
 
           <MediaManager 
   images={mediaImages} 
@@ -354,14 +322,11 @@ const uploadImage = async (file) => {
   <label key={t._id} className="check-style tag-check">
     <input
       type="checkbox"
-      // ✅ FIX: kyunki 'tags' ab sirf strings ka array hai, direct check karein
       checked={tags.includes(t.slug)} 
       onChange={(e) => {
         if (e.target.checked) {
-          // ✅ FIX: Sirf slug add karein
           setTags([...tags, t.slug]);
         } else {
-          // ✅ FIX: Jo uncheck kiya usay filter out karein
           setTags(tags.filter((tagSlug) => tagSlug !== t.slug));
         }
       }}

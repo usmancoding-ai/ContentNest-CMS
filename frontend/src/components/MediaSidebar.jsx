@@ -35,7 +35,6 @@ export default function MediaSidebar() {
     <div className="media-sidebar">
       <h3>All Media</h3>
 
-      {/* UI Error */}
       {error && (
         <p style={{ color: "red", marginTop: "10px" }}>
           {error}

@@ -10,10 +10,8 @@ function PostManager({ setAlert }) {
   const [categories, setCategories] = useState([]);
   const [tagsList, setTagsList] = useState([]);
 
-  // Fetch all posts
   const fetchData = async () => {
     try {
-      // const res = await fetch(`${process.env.NEXT_PUBLIC_API}/posts`);
       const res = await fetch(`${process.env.NEXT_PUBLIC_API}/posts/dashboard-list`);
 
       if (!res.ok) {
@@ -34,7 +32,6 @@ function PostManager({ setAlert }) {
     }
   };
 
-  // Fetch categories
   const fetchCategories = async () => {
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API}/category`);
@@ -57,7 +54,6 @@ function PostManager({ setAlert }) {
     }
   };
 
-  // Fetch tags
   const fetchTags = async () => {
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API}/tags`);
